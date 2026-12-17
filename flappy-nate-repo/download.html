@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Flappy Nate">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Download Flappy Nate - iOS & Android</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background: radial-gradient(circle at 50% 15%, #0d3824 0%, #061810 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .app-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .app-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.5), 0 0 20px rgba(34, 197, 94, 0.4);
+      border: 2px solid rgba(250, 204, 21, 0.6);
+      margin-bottom: 14px;
+    }
+    .app-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .app-subtitle {
+      font-size: 14px;
+      color: #86efac;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: #4ade80;
+      font-weight: 600;
+    }
+    .platform-tabs {
+      display: flex;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 14px;
+      padding: 4px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 0;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .tab-btn.active {
+      background: #16a34a;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+    }
+    .card {
+      width: 100%;
+      background: rgba(15, 30, 22, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 22px;
+      border: 1px solid rgba(74, 222, 128, 0.2);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #facc15;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      border: none;
+    }
+    .dl-btn:active {
+      transform: scale(0.98);
+    }
+    .dl-btn-primary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+    .dl-btn-secondary {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #e2e8f0;
+    }
+    .dl-btn-secondary:hover {
+      background: rgba(255,255,255,0.14);
+    }
+    .dl-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    .dl-label {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .dl-sub {
+      font-size: 11px;
+      opacity: 0.8;
+      font-weight: 500;
+    }
+    .dl-tag {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.25);
+      font-weight: 600;
+    }
+    .steps-box {
+      background: rgba(0,0,0,0.25);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .steps-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 8px;
+    }
+    .step-item {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      line-height: 1.4;
+      display: flex;
+      gap: 8px;
+    }
+    .step-num {
+      background: #22c55e;
+      color: #061810;
+      font-weight: 800;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .web-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(250, 204, 21, 0.15);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      color: #facc15;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      display: block;
+      transition: all 0.2s;
+    }
+    .web-btn:hover {
+      background: rgba(250, 204, 21, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="app-header">
+      <img src="apple-touch-icon.png" alt="Flappy Nate Icon" class="app-icon">
+      <h1 class="app-title">Flappy Nate</h1>
+      <div class="app-subtitle">Cartoon Smoke Lounge Edition 🍃</div>
+      <div class="badge-pill">
+        <span>✨</span> Version 1.0.0 • Mobile Native
+      </div>
+    </div>
+
+    <!-- Platform Switcher -->
+    <div class="platform-tabs">
+      <button class="tab-btn active" id="tab-ios" onclick="switchPlatform('ios')">
+        🍏 iOS (iPhone & iPad)
+      </button>
+      <button class="tab-btn" id="tab-android" onclick="switchPlatform('android')">
+        🤖 Android
+      </button>
+    </div>
+
+    <!-- iOS Panel -->
+    <div class="card" id="ios-panel">
+      <div class="card-title">
+        <span>🍏</span> iOS Download Options (Base44 Standard)
+      </div>
+
+      <!-- Option 1: .IPA Archive -->
+      <a href="FlappyNate.ipa" download="FlappyNate.ipa" class="dl-btn dl-btn-primary">
+        <div class="dl-info">
+          <span class="dl-label">Download .IPA Package</span>
+          <span class="dl-sub">Ready for Sideloadly, AltStore, TrollStore, Scarlet</span>
+        </div>
+        <span class="dl-tag">2.5 MB</span>
+      </a>
+
+      <!-- Option 2: 1-Tap iOS Profile -->
+      <a href="FlappyNate.mobileconfig" class="dl-btn dl-btn-secondary">
+        <div class="dl-info">
+          <span class="dl-label">📲 1-Tap iOS WebClip Profile</span>
+          <span class="dl-sub">Direct install to Home Screen (No Mac/PC needed)</span>
+        </div>
+        <span class="dl-tag">Profile</span>
+      </a>
+
+      <!-- Option 3: Full Xcode Project -->
+      <a href="FlappyNate-iOS-Xcode.zip" download="FlappyNate-iOS-Xcode.zip" class="dl-btn dl-btn-secondary">
+        <div class="dl-info">
+          <span class="dl-label">💻 Swift / Xcode Project (.ZIP)</span>
+          <span class="dl-sub">Open in Xcode on Mac to test or build</span>
+        </div>
+        <span class="dl-tag">Xcode</span>
+      </a>
+
+      <!-- Option 4: Live Global Leaderboard -->
+      <a href="index.html" class="dl-btn dl-btn-secondary" style="border-color: rgba(250, 204, 21, 0.4); background: rgba(250, 204, 21, 0.1);">
+        <div class="dl-info">
+          <span class="dl-label">🏆 Kush Hunter Brawl Leaderboard</span>
+          <span class="dl-sub">Real-time player scores & rankings</span>
+        </div>
+        <span class="dl-tag" style="background: #eab308; color: #000;">Live</span>
+      </a>
+
+      <!-- Option 5: GitHub Repository Bundle -->
+      <a href="flappy-nate-github-repo.zip" download="flappy-nate-github-repo.zip" class="dl-btn dl-btn-secondary" style="border-color: rgba(168, 85, 247, 0.4); background: rgba(168, 85, 247, 0.12);">
+        <div class="dl-info">
+          <span class="dl-label">🐙 GitHub Repository Bundle (.ZIP)</span>
+          <span class="dl-sub">Full Git repo with commit history, CI/CD, docs & latest build</span>
+        </div>
+        <span class="dl-tag" style="background: #a855f7; color: #fff;">8.4 MB</span>
+      </a>
+
+      <!-- Installation Instructions -->
+      <div class="steps-box">
+        <div class="steps-title">📱 How to Sideload with Sideloadly:</div>
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <span>Download <b>FlappyNate.ipa</b> onto your computer and connect your iPhone or iPad.</span>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <span>Open <b>Sideloadly</b>, drag and drop <code>FlappyNate.ipa</code> into the IPA box.</span>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <span>Enter your Apple ID and click <b>Start</b>. Sideloadly will sign and install the app.</span>
+        </div>
+        <div class="step-item">
+          <span class="step-num">4</span>
+          <span>On your iPhone: go to <b>Settings ➔ General ➔ VPN & Device Management</b>, tap your developer profile, and tap <b>Trust</b>.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Android Panel -->
+    <div class="card" id="android-panel" style="display: none;">
+      <div class="card-title">
+        <span>🤖</span> Android Download Options
+      </div>
+
+      <a href="FlappyNate.apk" download="FlappyNate.apk" class="dl-btn dl-btn-primary">
+        <div class="dl-info">
+          <span class="dl-label">Download Android APK</span>
+          <span class="dl-sub">Full screen native app with offline support</span>
+        </div>
+        <span class="dl-tag">45 KB</span>
+      </a>
+
+      <div class="steps-box">
+        <div class="steps-title">🤖 Android Installation Steps:</div>
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <span>Tap <b>Download Android APK</b> above to save <code>FlappyNate.apk</code>.</span>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <span>Open your device's <b>Downloads</b> folder and tap the APK file.</span>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <span>When prompted, tap <i>Settings ➔ Allow from this source</i> and tap <b>Install</b>.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Web Link -->
+    <a href="index.html" class="web-btn">🎮 Play Live Web Version Now</a>
+  </div>
+
+  <script>
+    function switchPlatform(platform) {
+      const iosBtn = document.getElementById('tab-ios');
+      const androidBtn = document.getElementById('tab-android');
+      const iosPanel = document.getElementById('ios-panel');
+      const androidPanel = document.getElementById('android-panel');
+
+      if (platform === 'ios') {
+        iosBtn.classList.add('active');
+        androidBtn.classList.remove('active');
+        iosPanel.style.display = 'flex';
+        androidPanel.style.display = 'none';
+      } else {
+        androidBtn.classList.add('active');
+        iosBtn.classList.remove('active');
+        androidPanel.style.display = 'flex';
+        iosPanel.style.display = 'none';
+      }
+    }
+
+    // Auto-detect iOS vs Android
+    if (/android/i.test(navigator.userAgent)) {
+      switchPlatform('android');
+    } else {
+      switchPlatform('ios');
+    }
+  </script>
+</body>
+</html>

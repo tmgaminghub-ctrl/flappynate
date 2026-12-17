@@ -1,0 +1,7 @@
+/download    /download.html      200
+/ios         /ios-download.html  200
+/android     /FlappyNate.apk     302
+/ipa         /FlappyNate.ipa     302
+/profile     /FlappyNate.mobileconfig 302
+/xcode       /FlappyNate-iOS-Xcode.zip 302
+/play        /index.html         200

@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Snoop",
+    "score": 60,
+    "mode": "trippy",
+    "hat": "no_hat",
+    "date": "2026-10-22T06:05:46.279977Z",
+    "ts": 1792649146279
+  },
+  {
+    "id": 2,
+    "name": "Nate",
+    "score": 50,
+    "mode": "trippy",
+    "hat": "no_hat",
+    "date": "2026-10-22T05:33:03.122911Z",
+    "ts": 1792647183122
+  },
+  {
+    "id": 3,
+    "name": "Dave",
+    "score": 25,
+    "mode": "trippy",
+    "hat": "no_hat",
+    "date": "2026-10-22T05:33:03.121575Z",
+    "ts": 1792647183121
+  }
+]

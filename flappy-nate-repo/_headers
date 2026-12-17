@@ -1,0 +1,23 @@
+/*
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: ALLOWALL
+
+/*.mobileconfig
+  Content-Type: application/x-apple-aspen-config
+  Content-Disposition: attachment; filename="FlappyNate.mobileconfig"
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/*.ipa
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment; filename="FlappyNate.ipa"
+
+/*.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="FlappyNate.apk"
+
+/*.png
+  Cache-Control: public, max-age=604800, immutable
+
+/manifest.json
+  Content-Type: application/manifest+json
